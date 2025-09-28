@@ -1,0 +1,151 @@
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Base Styling */
+body {
+  font-family: Arial, sans-serif;
+  background: #f8f6fb;
+  color: #333;
+  line-height: 1.6;
+}
+h1 {
+  font-size: 49px;
+  font-family: calliberri;
+  line-height: 1.1;?* smaller number =less space */
+
+}
+p {
+  font-size: 36px;   /* All paragraphs set to 36px */
+  margin-top: 0.2em; /decrease top margin */
+}
+
+
+/* Header */
+header {
+  background: linear-gradient(135deg, #6a0dad, #9b59b6);
+  color: #fff;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+.subheading {
+  font-size: 46px;
+  font-weight: 500;
+  margin: 10px 0;
+  color: #ffe066;
+}
+
+header h1 {
+  font-size: 56px;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 36px;
+  font-family: calliberri;
+  
+  color:  white;
+}
+
+/* Navigation */
+nav {
+  margin-top: 15px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 12px;
+  font-weight: bold;
+  font-size: 37px;
+  transition: color 0.3s ease, border-bottom 0.3s ease;
+  padding-bottom: 3px;
+}
+
+nav a:hover,
+nav a.active {
+  color: #ffe066;
+  border-bottom: 2px solid #ffe066;
+}
+
+/* Pages */
+.page {
+  display: none;
+  max-width: 1200px;   /* larger width */
+  margin: 40px auto;   /* more space around */
+  padding: 40px;       /* more space inside */
+  background: #fff;
+  border-left: 6px solid #6a0dad;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15); /* deeper shadow */
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.page h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #6a0dad;
+  font-size: 56px;
+  font-family: poppins;
+}
+
+/* Profile Picture */
+.profile-pic {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.profile-pic img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid #6a0dad;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Skills list */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: #f2e6ff;
+  margin: 8px 0;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  border: 1px solid #d4b3ff;
+  transition: transform 0.3s ease, background 0.3s ease;
+  font-size: 36px;  /* Skills list matches paragraph size */
+}
+
+li:hover {
+  transform: scale(1.03);
+  background: #e6ccff;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #6a0dad;
+  color: #fff;
+  margin-top: 30px;
+  font-size: 36px;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade {
+  animation: fadeIn 0.5s ease-in-out;
+}
