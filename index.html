@@ -1,98 +1,163 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Joswin Saji - Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
-  <script>
-    function showPage(pageId) {
-      document.querySelectorAll(".page").forEach(p => p.style.display = "none");
-      document.querySelectorAll("nav a").forEach(link => link.classList.remove("active"));
-
-      const page = document.getElementById(pageId);
-      const activeLink = document.querySelector(`nav a[data-page='${pageId}']`);
-
-      if (page) {
-        page.style.display = "block";
-        page.classList.add("fade");
-
-        // ✅ Scroll smoothly to center the section on screen
-        page.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-
-      if (activeLink) {
-        activeLink.classList.add("active");
-      }
-    }
-
-    window.onload = () => showPage("about");
-  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joswin Saji – Portfolio</title>
+  <meta name="description" content="Joswin Saji – B.Tech student in Artificial Intelligence & Data Science. Project: Become an FDE, a 3D multiplayer game.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- cursor -->
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <canvas id="dots" aria-hidden="true"></canvas>
 
-  <header>
-    <p class="subheading"><b>H!</b></p>
-    <h1>I'm Joswin Saji</h1>
-    <p>Engineering Student | AI & Data Science</p>
-    
-    <nav>
-      <a href="#" data-page="about" onclick="showPage('about')">About</a>
-      <a href="#" data-page="skills" onclick="showPage('skills')">Skills</a>
-      <a href="#" data-page="education" onclick="showPage('education')">Education</a>
-      <a href="#" data-page="projects" onclick="showPage('projects')">Projects</a>
-      <a href="#" data-page="contact" onclick="showPage('contact')">Contact</a>
+  <div class="nav-wrap">
+    <!-- NAVIGATION (same options as my first portfolio) -->
+    <nav class="tabs top" id="mainNav" aria-label="Sections">
+      <a href="#about" data-page="about">About</a>
+      <a href="#skills" data-page="skills">Skills</a>
+      <a href="#education" data-page="education">Education</a>
+      <a href="#projects" data-page="projects">Projects</a>
+      <a href="#contact" data-page="contact">Contact</a>
+      <span class="tab-hover" aria-hidden="true"></span>
+      <span class="tab-ink" aria-hidden="true"></span>
     </nav>
-  </header>
+  </div>
 
-  <!-- About -->
-  <section class="page" id="about">
-    <h2>ABOUT ME</h2>
-    <div class="profile-pic">
-      <img src="image.jpg.JPG" alt="Joswin Saji">
-    </div>
-    <p>Hi there! I'm Joswin Saji. I'm a first-year engineering student in Artificial Intelligence & Data Science at Rajagiri School Of Engineering and Technology ,Kakkanad. I'm passionate about learning and creativity. I like learning about web development and new technologies. I chose to pursue engineering because of my passion for technology and innovation. I always try my best to stay updated on the latest technologies.</p>
-  </section>
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="hello reveal">Heyyyy there! I'm</p>
+        <h1 class="reveal">Joswin <span class="grad">Saji</span></h1>
+        <p class="role reveal"><span id="typed"></span><span class="caret">|</span></p>
+        <p class="lead reveal">B.Tech student in Artificial Intelligence &amp; Data Science at Rajagiri School of Engineering and Technology, Kakkanad. I like building things people can play with: games, websites and ideas that explain technology in a fun way.</p>
+        <div class="hero-btns reveal">
+          <a href="#projects" class="btn primary magnetic">See my projects</a>
+          <a href="#contact" class="btn ghost magnetic">Say hello</a>
+        </div>
+      </div>
+      <div class="hero-photo reveal" id="photoWrap">
+        <div class="photo-glow"></div>
+        <div class="photo-card tilt" data-tilt="14">
+          <img src="img/joswin.jpg" alt="Joswin Saji">
+        </div>
+        <span class="chip c1" data-depth="30">AI &amp; Data Science</span>
+        <span class="chip c2" data-depth="-25">Game builder</span>
+        <span class="chip c3" data-depth="20">Canva &amp; design</span>
+      </div>
+      <a href="#about" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+    </section>
 
-  <!-- Skills -->
-  <section class="page" id="skills">
-    <h2>SKILLS</h2>
-    <ul>
-      <li>Canva & Presentation Design</li>
-      <li>Time Management</li>
-      <li>Problem Solving</li>
-      <li>Teamwork</li>
-      <li>Adaptability & Learning Mindset</li>
-    </ul>
-  </section>
+    <!-- ABOUT -->
+    <section id="about" class="section page">
+      <h2 class="reveal">About me</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="reveal">I chose engineering because I love technology and new ideas. I'm curious about web development, AI and how technology solves real problems for real people. I try to keep learning, stay up to date with new tools and turn what I learn into projects.</p>
+          <div class="stats">
+          <div class="stat tilt reveal" data-tilt="10"><b data-count="5">0</b><span>minutes per game round</span></div>
+          <div class="stat tilt reveal" data-tilt="10"><b data-count="6">0</b><span>players per multiplayer room</span></div>
+            <div class="stat tilt reveal" data-tilt="10"><b data-count="5">0</b><span>missions in Become an FDE</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="quote-sec">
+      <blockquote class="reveal">
+        <span class="qmark">“</span>
+        <p>Technology never stops changing, so I never stop learning.</p>
+        <footer>— Joswin Saji</footer>
+      </blockquote>
+      </div>
+    </section>
 
-  <!-- Education -->
-  <section class="page" id="education">
-    <h2>EDUCATION</h2>
-    <p><strong>Rajagiri School of Engineering and Technology, Kakkanad</strong><br />
-      Pursuing B.Tech in Artificial Intelligence & Data Science</p>
-    <p><strong>St. Joseph’s HSS, Vayattuparamba</strong><br />
-      Higher Secondary (2023–2025)</p>
-    <p><strong>St. Joseph’s HSS, Vayattuparamba</strong><br />
-      Completed 10th Standard (2023)</p>
-  </section>
+    <!-- SKILLS -->
+    <section id="skills" class="section page">
+      <h2 class="reveal">Skills</h2>
+      <div class="skill-grid">
+        <div class="skill tilt reveal" data-tilt="12"><b>Web basics</b><span>HTML, CSS, JavaScript</span></div>
+        <div class="skill tilt reveal star" data-tilt="12"><b>AI prompting</b><span>Writing clear prompts to build, design and learn with AI tools</span></div>
+        <div class="skill tilt reveal" data-tilt="12"><b>Game projects</b><span>Browser and multiplayer games</span></div>
+        <div class="skill tilt reveal" data-tilt="12"><b>Design</b><span>Canva &amp; presentation design</span></div>
+        <div class="skill tilt reveal" data-tilt="12"><b>Problem solving</b><span>Breaking big problems into steps</span></div>
+        <div class="skill tilt reveal" data-tilt="12"><b>Leadership</b><span>Leading our team's event stall from idea to the final day</span></div>
+        <div class="skill tilt reveal" data-tilt="12"><b>Teamwork</b><span>Planning and running an event stall</span></div>
+        <div class="skill tilt reveal" data-tilt="12"><b>Time management</b><span>Deadlines, events and studies</span></div>
+        <div class="skill tilt reveal" data-tilt="12"><b>Learning mindset</b><span>Always trying new tools</span></div>
+      </div>
+    </section>
 
-  <!-- Projects -->
-  <section class="page" id="projects">
-    <h2>PROJECTS</h2>
-    <p>Will update soon...</p>
-  </section>
+    <!-- EDUCATION -->
+    <section id="education" class="section page">
+      <h2 class="reveal">Education</h2>
+      <div class="timeline">
+        <div class="tl reveal"><span class="when">Now</span><b>Rajagiri School of Engineering and Technology, Kakkanad</b><p>B.Tech in Artificial Intelligence &amp; Data Science</p></div>
+        <div class="tl reveal"><span class="when">2023 – 2025</span><b>St. Joseph's HSS, Vayattuparamba</b><p>Higher Secondary</p></div>
+        <div class="tl reveal"><span class="when">2023</span><b>St. Joseph's HSS, Vayattuparamba</b><p>10th Standard</p></div>
+      </div>
+    </section>
 
-  <!-- Contact -->
-  <section class="page" id="contact">
-    <h2>CONTACT</h2>
-    <p><strong>Email:</strong> <a href="mailto:joswinsaji09@gmail.com">joswinsaji09@gmail.com</a></p>
-    <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/joswin-saji-a2252b337" target="_blank">linkedin.com/in/joswin-saji</a></p>
-  </section>
+    <!-- PROJECTS -->
+    <section id="projects" class="section page">
+      <h2 class="reveal">Projects</h2>
+      <p class="sub reveal">Made for the <b>FDE Career Awareness Stall</b> at our college AI Bootcamp.</p>
 
-  <footer>
-    <p>© 2025 Joswin Saji</p>
-  </footer>
+      <!-- Project -->
+      <article class="project reveal">
+        <div class="shots tilt" data-tilt="6">
+          <img class="main-shot" src="img/fde-office.jpg" alt="Become an FDE: three players in the 3D office with a live leaderboard">
+          <div class="thumbs">
+            <button class="on" data-src="img/fde-office.jpg" aria-label="3D office"><img src="img/fde-office.jpg" alt=""></button>
+            <button data-src="img/fde-lobby.jpg" aria-label="Lobby with QR code"><img src="img/fde-lobby.jpg" alt=""></button>
+            <button data-src="img/fde-mission.jpg" aria-label="Mission screen"><img src="img/fde-mission.jpg" alt=""></button>
+            <button data-src="img/fde-leaderboard.jpg" aria-label="Final leaderboard"><img src="img/fde-leaderboard.jpg" alt=""></button>
+          </div>
+        </div>
+        <div class="info">
+          <p class="tagline">3D multiplayer browser game</p>
+          <h3>Become an FDE – The MNC Mission</h3>
+          <p>You are a newly hired Forward Deployed Engineer. A big client is in trouble: data isn't syncing, the AI gives wrong answers and the dashboard is down. Players scan a QR code, join from their phones, walk around a 3D office, solve 5 missions and deploy the fix before the 5-minute timer runs out.</p>
+          <ul class="feat">
+            <li>Real-time rooms for 3–6 players, solo or team mode</li>
+            <li>Points, first-solver bonus and a live leaderboard</li>
+            <li>Works on phones with a touch joystick</li>
+          </ul>
+          <div class="tags"><span>Node.js</span><span>Express</span><span>Socket.IO</span><span>Three.js</span><span>Render</span></div>
+          <div class="links">
+            <a class="btn primary magnetic" href="https://who-is-the-fde.onrender.com" target="_blank" rel="noopener">Play the game</a>
+            <a class="btn ghost magnetic" href="https://github.com/joswinsaji09-lab/who-is-fde-game-" target="_blank" rel="noopener">GitHub</a>
+          </div>
+          <p class="note">Free hosting: the first load can take about a minute to wake up. Grab 2 friends to play!</p>
+        </div>
+      </article>
+    </section>
 
+    <!-- CONTACT -->
+    <section id="contact" class="section page contact">
+      <h2 class="reveal">Let's connect</h2>
+      <p class="reveal">Want to talk about a project, an event or just say hi? My inbox is open.</p>
+      <div class="mailcard reveal">
+        <span class="gm" aria-hidden="true">M</span>
+        <div><small>Gmail</small><b id="mailAddr">joswinsaji09@gmail.com</b></div>
+        <button class="copy magnetic" id="copyMail">Copy</button>
+      </div>
+      <div class="hero-btns reveal">
+        <a class="btn primary magnetic big" href="mailto:joswinsaji09@gmail.com">Email me</a>
+        <a class="btn ghost magnetic big" href="https://www.linkedin.com/in/joswin-saji-a2252b337" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost magnetic big" href="https://github.com/joswinsaji09-lab" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>© <span id="yr"></span> Joswin Saji · Built with HTML, CSS &amp; JavaScript</footer>
+
+  <div class="lightbox" id="lightbox" hidden><img alt=""><button aria-label="Close">✕</button></div>
+  <script src="script.js"></script>
 </body>
 </html>
